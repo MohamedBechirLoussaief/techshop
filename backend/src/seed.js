@@ -3,25 +3,19 @@ const mongoose = require('mongoose');
 const Product = require('./models/Product');
 
 const products = [
-  { name: 'Clavier mécanique TKL', category: 'Périphériques', description: 'Switches rouges, rétroéclairage blanc, cable USB-C.', price: 89.9, stock: 12 },
-  { name: 'Souris sans fil 4000 DPI', category: 'Périphériques', description: 'Capteur optique, 6 boutons, autonomie 70 h.', price: 39.9, stock: 30 },
-  { name: 'Écran 27" QHD 165 Hz', category: 'Écrans', description: 'Dalle IPS, 1 ms, compatible FreeSync.', price: 299, stock: 5 },
-  { name: 'SSD NVMe 1 To', category: 'Stockage', description: 'PCIe 4.0, lecture jusqu’à 7 000 Mo/s.', price: 79.9, stock: 8 },
-  { name: 'Portable 14" Ryzen 7', category: 'Ordinateurs', description: '16 Go RAM, 512 Go SSD, écran 2,8K.', price: 949, stock: 4 },
-  { name: 'Casque USB avec micro', category: 'Audio', description: 'Son 7.1 virtuel, micro antibruit amovible.', price: 59, stock: 15 },
-  { name: 'Disque dur externe 2 To', category: 'Stockage', description: 'USB 3.2, format 2,5 pouces.', price: 69.9, stock: 0 },
-  { name: 'Webcam Full HD', category: 'Périphériques', description: '1080p 30 fps, micro intégré.', price: 45, stock: 20 },
+  { name: 'Clavier sans fil compact', category: 'Périphériques', description: 'Clavier fin AZERTY, Bluetooth, batterie rechargeable.', price: 189, stock: 12, image: '/images/clavier.jpg' },
+  { name: 'Souris sans fil', category: 'Périphériques', description: 'Capteur optique 1600 DPI, récepteur USB, autonomie 12 mois.', price: 59, stock: 30, image: '/images/souris.jpg' },
+  { name: 'Ordinateur tout-en-un 27"', category: 'Ordinateurs', description: 'Écran 5K, 16 Go RAM, SSD 512 Go.', price: 5499, stock: 3, image: '/images/tout-en-un.jpg' },
+  { name: 'PC Gamer RGB', category: 'Ordinateurs', description: 'Ryzen 7, RTX 4070, 32 Go RAM, watercooling RGB.', price: 4899, stock: 4, image: '/images/pc-gamer.jpg' },
+  { name: 'Portable 14"', category: 'Ordinateurs', description: '16 Go RAM, 512 Go SSD, écran 2,8K.', price: 2999, stock: 5, image: '/images/portable.jpg' },
+  { name: 'Casque audio', category: 'Audio', description: 'Casque fermé, son stéréo, coussinets à mémoire de forme.', price: 249, stock: 15, image: '/images/casque.jpg' },
+  { name: 'Disque dur 2 To', category: 'Stockage', description: '3,5 pouces, 7200 tr/min, SATA III.', price: 219, stock: 0, image: '/images/disque-dur.jpg' },
 ];
 
 async function seed() {
   await mongoose.connect(process.env.MONGO_URI);
   await Product.deleteMany();
-  await Product.insertMany(
-    products.map((p) => ({
-      ...p,
-      image: `https://placehold.co/400x300?text=${encodeURIComponent(p.name)}`,
-    }))
-  );
+  await Product.insertMany(products);
   console.log(`${products.length} produits ajoutés`);
   await mongoose.disconnect();
 }

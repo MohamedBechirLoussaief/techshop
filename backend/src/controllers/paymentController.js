@@ -30,7 +30,7 @@ async function createPaymentIntent(req, res) {
     });
     total += item.product.price * item.quantity;
   }
-  total = Math.round(total * 100) / 100;
+  total = Math.round(total * 1000) / 1000;
 
   const order = await Order.create({
     user: req.user ? req.user._id : cart.user,

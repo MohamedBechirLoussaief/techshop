@@ -1,5 +1,7 @@
 const Stripe = require('stripe');
 
+const TND_PER_EUR = 3.4;
+
 let stripe = null;
 
 function getStripe() {
@@ -9,9 +11,13 @@ function getStripe() {
   return stripe;
 }
 
-async function createPaymentIntent(amount, metadata) {
+function toEuroCents(amountTnd) {
+  return Math.round((amountTnd / TND_PER_EUR) * 100);
+}
+
+async function createPaymentIntent(amountTnd, metadata) {
   return getStripe().paymentIntents.create({
-    amount: Math.round(amount * 100),
+    amount: toEuroCents(amountTnd),
     currency: 'eur',
     metadata,
     automatic_payment_methods: { enabled: true },
@@ -22,4 +28,4 @@ function constructEvent(body, signature) {
   return getStripe().webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET);
 }
 
-module.exports = { getStripe, createPaymentIntent, constructEvent };
+module.exports = { getStripe, createPaymentIntent, constructEvent, toEuroCents, TND_PER_EUR };

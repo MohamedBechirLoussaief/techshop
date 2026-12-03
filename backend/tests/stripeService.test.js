@@ -16,18 +16,22 @@ beforeAll(() => {
 });
 
 describe('stripeService', () => {
-  it('cree un PaymentIntent en centimes et en euros', async () => {
+  it('convertit le montant en dinars en centimes d euros', async () => {
     mockCreate.mockResolvedValue({ id: 'pi_1', client_secret: 'secret' });
 
-    const result = await stripeService.createPaymentIntent(49.99, { orderId: 'o1' });
+    const result = await stripeService.createPaymentIntent(340, { orderId: 'o1' });
 
     expect(result.id).toBe('pi_1');
     expect(mockCreate).toHaveBeenCalledWith({
-      amount: 4999,
+      amount: 10000,
       currency: 'eur',
       metadata: { orderId: 'o1' },
       automatic_payment_methods: { enabled: true },
     });
+  });
+
+  it('arrondit la conversion au centime', () => {
+    expect(stripeService.toEuroCents(189)).toBe(5559);
   });
 
   it('verifie la signature du webhook avec le secret', () => {

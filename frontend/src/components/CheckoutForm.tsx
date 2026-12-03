@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { formatPrice } from './Feedback';
+import { TND_PER_EUR, formatEuro, formatPrice } from './Feedback';
 
 interface Props {
   orderId: string;
@@ -43,6 +43,9 @@ export default function CheckoutForm({ orderId, amount }: Props) {
       <button type="submit" disabled={!stripe || submitting}>
         {submitting ? 'Paiement en cours…' : `Payer ${formatPrice(amount)}`}
       </button>
+      <p className="muted small">
+        Le paiement est traité en euros par Stripe : {formatEuro(amount)} (1 € = {TND_PER_EUR} DT).
+      </p>
       <p className="muted small">Carte de test : 4242 4242 4242 4242, date future, CVC quelconque.</p>
     </form>
   );

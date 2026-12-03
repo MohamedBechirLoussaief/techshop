@@ -11,5 +11,10 @@ export function ErrorMessage({ message, onRetry }: { message: string; onRetry?: 
   );
 }
 
+export const TND_PER_EUR = 3.4;
+
 export const formatPrice = (value: number) =>
-  new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(value);
+  `${new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(value)} DT`;
+
+export const formatEuro = (value: number) =>
+  new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(value / TND_PER_EUR);

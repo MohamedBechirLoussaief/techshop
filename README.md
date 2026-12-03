@@ -174,12 +174,14 @@ Le fichier `.github/workflows/ci.yml` se lance à chaque push et pull request su
 1. **backend** : installation et tests
 2. **frontend** : installation, tests et build
 3. **docker** : build des deux images
-4. **deploy** (push sur `main` uniquement) : appelle les deploy hooks Render et Vercel si les tests sont passés
+4. **deploy** (push sur `main` uniquement) : redéploie le backend avec l'API Render et le frontend avec la CLI Vercel, si les tests sont passés
 
 Secrets à ajouter dans GitHub (Settings > Secrets and variables > Actions) :
 
-- `RENDER_DEPLOY_HOOK` : URL du deploy hook du service Render
-- `VERCEL_DEPLOY_HOOK` : URL du deploy hook du projet Vercel
+- `RENDER_API_KEY` : clé API Render (Account Settings > API Keys)
+- `RENDER_SERVICE_ID` : identifiant du service Render (`srv-...`)
+- `VERCEL_TOKEN` : token Vercel (Account Settings > Tokens)
+- `VERCEL_ORG_ID` et `VERCEL_PROJECT_ID` : dans `.vercel/project.json` après `vercel link`
 
 ## Déploiement
 
@@ -189,7 +191,7 @@ Secrets à ajouter dans GitHub (Settings > Secrets and variables > Actions) :
 2. Root Directory : `backend`, Build Command : `npm install`, Start Command : `npm start`.
 3. Variables d'environnement : `MONGO_URI`, `JWT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLIENT_URL` (URL Vercel du frontend).
 4. Dans MongoDB Atlas > Network Access, autoriser `0.0.0.0/0`.
-5. Désactiver l'auto-deploy et copier le Deploy Hook dans le secret GitHub `RENDER_DEPLOY_HOOK`.
+5. Désactiver l'auto-deploy : le pipeline GitHub Actions déclenche le déploiement.
 6. Lancer une fois `npm run seed` (Render Shell, ou en local avec la même `MONGO_URI`).
 
 ### Webhook Stripe en production
@@ -207,7 +209,7 @@ Mettre le signing secret `whsec_...` dans `STRIPE_WEBHOOK_SECRET` sur Render.
 2. Root Directory : `frontend`, Framework : Vite, Build Command : `npm run build`, Output : `dist`.
 3. Variables : `VITE_API_URL=https://<service>.onrender.com/api` et `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...`.
 4. `vercel.json` redirige toutes les routes vers `index.html` pour le routage React.
-5. Créer un Deploy Hook (Settings > Git) et le copier dans le secret GitHub `VERCEL_DEPLOY_HOOK`.
+5. Le pipeline GitHub Actions déploie en production avec `vercel deploy --prod`.
 
 ### Vérification de bout en bout
 

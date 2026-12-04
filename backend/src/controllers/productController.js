@@ -1,7 +1,7 @@
 const Product = require('../models/Product');
 
 async function getProducts(req, res) {
-  const products = await Product.find().sort({ createdAt: 1 });
+  const products = await Product.find().sort({ _id: 1 });
   res.json(products);
 }
 

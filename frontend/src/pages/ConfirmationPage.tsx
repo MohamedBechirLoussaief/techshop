@@ -43,11 +43,11 @@ export default function ConfirmationPage() {
   }, [orderId]);
 
   useEffect(() => {
-    if (!cleared.current && (redirectStatus === 'succeeded' || order?.status === 'paid')) {
+    if (!cleared.current && order?.status === 'paid') {
       cleared.current = true;
       clear();
     }
-  }, [redirectStatus, order?.status, clear]);
+  }, [order?.status, clear]);
 
   if (!orderId) return <ErrorMessage message="Aucune commande à afficher." />;
   if (error) return <ErrorMessage message={error} />;
